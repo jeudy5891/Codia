@@ -424,7 +424,7 @@
         }
 
         /* ─── PROBLEMA ─── */
-        #problema { background: var(--bg-2); }
+        #problema { background: var(--bg); }
 
         .problem-grid {
             display: grid;
@@ -1463,6 +1463,89 @@
             .form-row { grid-template-columns: 1fr; gap: 0; }
             .contacto-form-card { padding: 1.75rem; }
         }
+
+        /* ─── PRODUCTOS Y SERVICIOS: tres columnas ─── */
+        .productos-trio {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+            width: min(1560px, calc(100vw - 4rem));
+            margin-left: calc(50% - min(780px, calc(50vw - 2rem)));
+        }
+        @media (min-width: 1081px) {
+            #productos .productos-header { margin-left: calc(50% - min(780px, calc(50vw - 2rem))); }
+        }
+        .productos-trio .producto-media { height: 440px; padding: 1.75rem 2rem; }
+        .productos-trio .producto-body { padding: 1.75rem 1.75rem 2rem; }
+        .productos-trio .producto-body h3 { font-size: 1.5rem; }
+        .producto-kicker {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.6rem;
+        }
+        .producto-card--cash .producto-kicker { color: var(--accent-3); }
+        .producto-card--web .producto-kicker { color: #9B85F0; }
+        .producto-card--web:hover { border-color: rgba(93,61,197,0.45); }
+        .producto-card--web .producto-feats svg { color: #9B85F0; }
+        .producto-media--site {
+            background:
+                radial-gradient(ellipse 70% 60% at 50% 40%, var(--accent-2-dim) 0%, transparent 70%),
+                var(--surface-2);
+        }
+        .site-preview {
+            display: block;
+            text-decoration: none;
+            width: 100%;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 0 0 7px rgba(255,255,255,0.03), 0 24px 60px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+        .site-preview:hover { transform: translateY(-3px); }
+        .site-preview img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+        .site-caption { text-decoration: none; }
+        .site-caption:hover { color: var(--accent); }
+        .site-caption svg { color: currentColor; }
+        .producto-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.25);
+            padding-bottom: 2px;
+        }
+        .producto-link:hover { color: var(--accent); border-color: var(--accent); }
+        @media (max-width: 1080px) {
+            .productos-trio { grid-template-columns: 1fr; width: auto; max-width: 620px; margin: 0 auto; gap: 2rem; }
+            .productos-trio .producto-media { height: 460px; }
+        }
+        @media (max-width: 560px) {
+            .productos-trio .producto-media { height: auto; min-height: 340px; }
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: #06210F;
+            padding: 0.9rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(37,211,102,0.35); }
+        .productos-trio .productos-actions { gap: 0.75rem; }
+        .productos-trio .productos-actions .btn-primary { padding: 0.9rem 1.5rem; }
+        .productos-trio .productos-actions > a { flex: 1 1 auto; justify-content: center; }
     </style>
 </head>
 <body>
@@ -1471,13 +1554,13 @@
     <nav id="navbar">
         <a href="#" class="nav-logo"><img src="assets/logo.png" alt="Prisma360" class="nav-logo-img">Prisma<span>360</span></a>
         <ul class="nav-links" id="navLinks">
-            <li><a href="#servicios">Servicios</a></li>
             <li><a href="#sectores">Sectores</a></li>
             <li class="nav-dropdown">
-                <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">Productos <svg class="nav-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">Productos y servicios <svg class="nav-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
                 <ul class="nav-submenu">
-                    <li><a href="coopesaas.html"><strong>CoopeSaaS</strong><small>Gestión para cooperativas</small></a></li>
-                    <li><a href="prismacashless.html"><strong>PrismaCashless</strong><small>Pagos sin efectivo para eventos</small></a></li>
+                    <li><a href="#sitios-web"><strong>Sitios web</strong><small>Portales institucionales</small></a></li>
+                    <li><a href="coopesaas.html"><strong>CoopeSaaS</strong><small>Sistemas · gestión de cooperativas</small></a></li>
+                    <li><a href="prismacashless.html"><strong>PrismaCashless</strong><small>Aplicaciones · pagos sin efectivo</small></a></li>
                 </ul>
             </li>
             <li><a href="#nosotros">Nosotros</a></li>
@@ -1508,8 +1591,8 @@
                     plataformas modernas, eficientes y escalables para tu organización.
                 </p>
                 <div class="hero-actions">
-                    <a href="#servicios" class="btn-primary">
-                        Ver servicios
+                    <a href="#productos" class="btn-primary">
+                        Ver productos y servicios
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </a>
                     <a href="#cta" class="btn-ghost">Hablar con nosotros</a>
@@ -1520,8 +1603,8 @@
                         <div class="stat-label">Sectores atendidos</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-number"><span class="count-num" data-count-to="4">0</span></div>
-                        <div class="stat-label">Líneas de servicio</div>
+                        <div class="stat-number"><span class="count-num" data-count-to="3">0</span></div>
+                        <div class="stat-label">Líneas de soluciones</div>
                     </div>
                     <div class="stat">
                         <div class="stat-number"><span class="count-num" data-count-to="8">0</span></div>
@@ -1531,6 +1614,28 @@
             </div>
             <div class="hero-visual">
                 <img src="assets/logo.png" alt="Prisma360 — prisma triangular, unión de tres personas">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTORES -->
+    <section id="sectores">
+        <div class="container">
+            <div class="sectors-intro">
+                <div class="section-label fade-up">Sectores</div>
+                <h2 class="fade-up">Industrias que <em>transformamos</em></h2>
+            </div>
+            <div class="sectors-grid">
+                <div class="sector-chip fade-up"><span class="sector-chip-icon">🏫</span>Escuelas y colegios</div>
+                <div class="sector-chip fade-up"><span class="sector-chip-icon">🤝</span>Cooperativas</div>
+                <div class="sector-chip fade-up"><span class="sector-chip-icon">🏪</span>Tiendas y comercios</div>
+                <div class="sector-chip fade-up"><span class="sector-chip-icon">🏢</span>Empresas privadas</div>
+                <div class="sector-chip fade-up"><span class="sector-chip-icon">🏛️</span>Instituciones públicas</div>
+                <div class="sector-chip fade-up"><span class="sector-chip-icon">🏥</span>Clínicas y consultorios</div>
+                <div class="sector-chip fade-up"><span class="sector-chip-icon">🚚</span>Distribuidoras</div>
+                <div class="sector-chip fade-up"><span class="sector-chip-icon">📚</span>Centros de capacitación</div>
+                <div class="sector-chip fade-up"><span class="sector-chip-icon">⚙️</span>Empresas de servicios</div>
+                <div class="sector-chip fade-up"><span class="sector-chip-icon">🏠</span>Negocios familiares</div>
             </div>
         </div>
     </section>
@@ -1585,90 +1690,127 @@
         </div>
     </section>
 
-    <!-- SERVICIOS -->
-    <section id="servicios">
+    <!-- PRODUCTOS -->
+    <section id="productos">
+        <div class="productos-bg-glow"></div>
         <div class="container">
-            <div class="services-header">
-                <div>
-                    <div class="section-label fade-up">Servicios</div>
-                    <h2 class="fade-up">Lo que construimos<br><em>para ti</em></h2>
-                </div>
-                <p class="section-sub fade-up">
-                    Cuatro líneas de soluciones tecnológicas diseñadas para cubrir todo el
-                    espectro de necesidades digitales de tu organización.
-                </p>
+            <div class="productos-header">
+                <div class="section-label fade-up">Productos y servicios</div>
+                <h2 class="fade-up">Lo que construimos <em>para ti</em></h2>
+                <p class="section-sub fade-up">Tres líneas de soluciones, cada una con un caso real en operación: sitios web, sistemas de gestión y aplicaciones.</p>
             </div>
-            <div class="services-grid">
-                <div class="service-card fade-up">
-                    <div class="service-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-                    </div>
-                    <h3>Desarrollo Web Empresarial</h3>
-                    <ul class="service-items">
-                        <li>Sistemas administrativos y paneles de control</li>
-                        <li>Portales empresariales e intranets</li>
-                        <li>CRM y ERP personalizados</li>
-                        <li>Sistemas de gestión interna</li>
-                    </ul>
-                </div>
-                <div class="service-card fade-up">
-                    <div class="service-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                    </div>
-                    <h3>Desarrollo de Aplicaciones</h3>
-                    <ul class="service-items">
-                        <li>Aplicaciones web y móviles</li>
-                        <li>Dashboards operativos en tiempo real</li>
-                        <li>Plataformas de gestión a la medida</li>
-                        <li>Sistemas administrativos</li>
-                    </ul>
-                </div>
-                <div class="service-card fade-up">
-                    <div class="service-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                    </div>
-                    <h3>Automatización de Procesos</h3>
-                    <ul class="service-items">
-                        <li>Gestión de inventarios y personal</li>
-                        <li>Facturación y control de pagos</li>
-                        <li>Gestión académica y financiera</li>
-                        <li>Reportería automatizada</li>
-                    </ul>
-                </div>
-                <div class="service-card fade-up">
-                    <div class="service-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
-                    </div>
-                    <h3>Integración de Sistemas</h3>
-                    <ul class="service-items">
-                        <li>Bases de datos centralizadas en la nube</li>
-                        <li>APIs y conexión con servicios externos</li>
-                        <li>Notificaciones y correos automáticos</li>
-                        <li>Control de accesos y reportes</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- SECTORES -->
-    <section id="sectores">
-        <div class="container">
-            <div class="sectors-intro">
-                <div class="section-label fade-up">Sectores</div>
-                <h2 class="fade-up">Industrias que <em>transformamos</em></h2>
-            </div>
-            <div class="sectors-grid">
-                <div class="sector-chip fade-up"><span class="sector-chip-icon">🏫</span>Escuelas y colegios</div>
-                <div class="sector-chip fade-up"><span class="sector-chip-icon">🤝</span>Cooperativas</div>
-                <div class="sector-chip fade-up"><span class="sector-chip-icon">🏪</span>Tiendas y comercios</div>
-                <div class="sector-chip fade-up"><span class="sector-chip-icon">🏢</span>Empresas privadas</div>
-                <div class="sector-chip fade-up"><span class="sector-chip-icon">🏛️</span>Instituciones públicas</div>
-                <div class="sector-chip fade-up"><span class="sector-chip-icon">🏥</span>Clínicas y consultorios</div>
-                <div class="sector-chip fade-up"><span class="sector-chip-icon">🚚</span>Distribuidoras</div>
-                <div class="sector-chip fade-up"><span class="sector-chip-icon">📚</span>Centros de capacitación</div>
-                <div class="sector-chip fade-up"><span class="sector-chip-icon">⚙️</span>Empresas de servicios</div>
-                <div class="sector-chip fade-up"><span class="sector-chip-icon">🏠</span>Negocios familiares</div>
+            <div class="productos-duo productos-trio">
+
+                <!-- 1. SITIOS WEB -->
+                <article class="producto-card producto-card--web fade-up" id="sitios-web">
+                    <div class="producto-media producto-media--site">
+                        <a href="https://www.coopesipe.fi.cr/" target="_blank" rel="noopener" class="site-preview" aria-label="Abrir el sitio de Coopesipe R.L. en una pestaña nueva">
+                            <div class="prod-mockup-chrome">
+                                <div class="prod-chrome-dots">
+                                    <span style="background:#FF5F57"></span>
+                                    <span style="background:#FEBC2E"></span>
+                                    <span style="background:#28C840"></span>
+                                </div>
+                                <div class="prod-chrome-url">coopesipe.fi.cr</div>
+                            </div>
+                            <img src="assets/portafolio/coopesipe.jpg" alt="Página de inicio del sitio web de Coopesipe R.L." loading="lazy" width="1280" height="800">
+                        </a>
+                        <a href="https://www.coopesipe.fi.cr/" target="_blank" rel="noopener" class="producto-video-caption site-caption">Caso real: Coopesipe R.L. · Ver sitio <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+                    </div>
+                    <div class="producto-body">
+                        <span class="producto-kicker">01 · Sitios web</span>
+                        <h3>Sitios web</h3>
+                        <p class="productos-desc">Sitios modernos y rápidos que presentan tu organización con claridad, generan confianza y acercan tus servicios a tus clientes o asociados.</p>
+                        <ul class="producto-feats">
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3-3.5 3H17a2 2 0 0 0-1.5 3.3A2 2 0 0 1 14 22z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg>Diseño moderno y adaptado a celulares</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Secciones de servicios, noticias, galería y documentos</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Subpáginas para cada producto o servicio</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>Contacto directo por WhatsApp y redes sociales</li>
+                        </ul>
+                        <div class="productos-actions">
+                            <a href="https://www.coopesipe.fi.cr/" target="_blank" rel="noopener" class="btn-primary">
+                                Ver producto
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                            </a>
+                            <a href="https://wa.me/50685900612?text=Hola%2C%20quisiera%20solicitar%20informaci%C3%B3n%20para%20desarrollar%20un%20sitio%20web%20para%20mi%20organizaci%C3%B3n." target="_blank" rel="noopener" class="btn-whatsapp">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.4c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.25-8.24 8.25zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01a.92.92 0 0 0-.67.31c-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.02 2.57.12.17 1.75 2.67 4.25 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+                                Solicitar información
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. SISTEMAS: CoopeSaaS -->
+                <article class="producto-card fade-up">
+                    <div class="producto-media producto-media--web">
+                        <div class="producto-video producto-video--wide">
+                            <video src="assets/video/Coopesaas_video.mp4" poster="assets/video/coopesaas-video-poster.jpg" controls playsinline preload="none" aria-label="Video: conoce CoopeSaaS"></video>
+                        </div>
+                        <p class="producto-video-caption"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Recorrido por la plataforma</p>
+                    </div>
+                    <div class="producto-body">
+                        <span class="producto-kicker">02 · Sistemas</span>
+                        <h3>CoopeSaaS</h3>
+                        <p class="productos-desc">La gestión de tu cooperativa en un solo lugar: personal, asociados, órganos sociales, comités y asambleas desde una plataforma segura y fácil de usar.</p>
+                        <ul class="producto-feats">
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3-3.5 3H17a2 2 0 0 0-1.5 3.3A2 2 0 0 1 14 22z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg>Diseño moderno</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>Módulos personalizados a la medida</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Base de datos integrada</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg>Reportería</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 10h6M9 14h6M9 18h3"/></svg>Formularios web</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>Alertas y correos automáticos</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Facturación y pasarela de pagos</li>
+                        </ul>
+                        <div class="productos-actions">
+                            <a href="coopesaas.html" class="btn-primary">
+                                Ver producto
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </a>
+                            <a href="https://wa.me/50685900612?text=Hola%2C%20quisiera%20solicitar%20informaci%C3%B3n%20sobre%20CoopeSaaS%2C%20el%20sistema%20de%20gesti%C3%B3n%20para%20cooperativas." target="_blank" rel="noopener" class="btn-whatsapp">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.4c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.25-8.24 8.25zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01a.92.92 0 0 0-.67.31c-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.02 2.57.12.17 1.75 2.67 4.25 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+                                Solicitar información
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. APLICACIONES: PrismaCashless -->
+                <article class="producto-card producto-card--cash fade-up">
+                    <div class="producto-media producto-media--phone">
+                        <div class="producto-video producto-video--phone">
+                            <video src="assets/video/prismacash-promo.mp4" poster="assets/video/prismacash-promo-poster.jpg" controls playsinline preload="metadata" aria-label="Video: cómo funciona PrismaCashless"></video>
+                        </div>
+                        <p class="producto-video-caption">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                            Mira cómo funciona
+                        </p>
+                    </div>
+                    <div class="producto-body">
+                        <span class="producto-kicker">03 · Aplicaciones</span>
+                        <h3>PrismaCashless</h3>
+                        <p class="productos-desc">Tus asistentes recargan saldo una sola vez desde la app y pagan comida, bebidas y souvenirs con su código QR o NFC. Sin efectivo, sin vueltos y sin filas largas.</p>
+                        <ul class="producto-feats">
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3-3.5 3H17a2 2 0 0 0-1.5 3.3A2 2 0 0 1 14 22z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg>Diseño moderno</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Secciones de recargas, pagos e historial</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Base de datos integrada</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Facturación y pasarela de pagos</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 10h6M9 14h6M9 18h3"/></svg>Formularios web</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>Alertas y correos automáticos</li>
+                        </ul>
+                        <div class="productos-actions">
+                            <a href="prismacashless.html" class="btn-primary">
+                                Ver producto
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </a>
+                            <a href="https://wa.me/50685900612?text=Hola%2C%20quisiera%20solicitar%20informaci%C3%B3n%20sobre%20PrismaCashless%2C%20la%20app%20de%20pagos%20sin%20efectivo%20para%20eventos." target="_blank" rel="noopener" class="btn-whatsapp">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.4c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.25-8.24 8.25zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01a.92.92 0 0 0-.67.31c-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.02 2.57.12.17 1.75 2.67 4.25 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+                                Solicitar información
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
             </div>
         </div>
     </section>
@@ -1729,83 +1871,6 @@
                     <h4>Soporte y mejora continua</h4>
                     <p>Te acompañamos con soporte técnico y evolución constante del sistema.</p>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PRODUCTOS -->
-    <section id="productos">
-        <div class="productos-bg-glow"></div>
-        <div class="container">
-            <div class="productos-header">
-                <div class="section-label fade-up">Productos</div>
-                <h2 class="fade-up">Soluciones listas para <em>usar hoy</em></h2>
-                <p class="section-sub fade-up">Dos plataformas propias, probadas en operación real, que puedes empezar a usar sin desarrollar nada desde cero.</p>
-            </div>
-
-            <div class="productos-duo">
-
-                <!-- PRODUCTO 1: CoopeSaaS -->
-                <article class="producto-card fade-up">
-                    <div class="producto-media producto-media--web">
-                        <div class="producto-video producto-video--wide">
-                            <video src="assets/video/Coopesaas_video.mp4" poster="assets/video/coopesaas-video-poster.jpg" controls playsinline preload="none" aria-label="Video: conoce CoopeSaaS"></video>
-                        </div>
-                        <p class="producto-video-caption"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Recorrido por la plataforma</p>
-                    </div>
-                    <div class="producto-body">
-                        <div class="productos-badge">
-                            <span class="productos-badge-dot"></span>
-                            Plataforma SaaS para cooperativas
-                        </div>
-                        <h3>CoopeSaaS</h3>
-                        <p class="productos-desc">La gestión de tu cooperativa en un solo lugar: personal, asociados, órganos sociales, comités y asambleas desde una plataforma segura y fácil de usar.</p>
-                        <ul class="producto-feats">
-                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Registro de asociados y personal</li>
-                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Órganos sociales, comités y asambleas</li>
-                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Indicadores de la cooperativa en tiempo real</li>
-                        </ul>
-                        <div class="productos-actions">
-                            <a href="coopesaas.html" class="btn-primary">
-                                Solicitar información
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- PRODUCTO 2: PrismaCashless -->
-                <article class="producto-card producto-card--cash fade-up">
-                    <div class="producto-media producto-media--phone">
-                        <div class="producto-video producto-video--phone">
-                            <video src="assets/video/prismacash-promo.mp4" poster="assets/video/prismacash-promo-poster.jpg" controls playsinline preload="metadata" aria-label="Video: cómo funciona PrismaCashless"></video>
-                        </div>
-                        <p class="producto-video-caption">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                            Mira cómo funciona
-                        </p>
-                    </div>
-                    <div class="producto-body">
-                        <div class="productos-badge">
-                            <span class="productos-badge-dot"></span>
-                            Pagos sin efectivo para eventos
-                        </div>
-                        <h3>PrismaCashless</h3>
-                        <p class="productos-desc">Tus asistentes recargan saldo una sola vez desde la app y pagan comida, bebidas y souvenirs con su código QR o NFC. Sin efectivo, sin vueltos y sin filas largas.</p>
-                        <ul class="producto-feats">
-                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Recargas con tarjeta desde la app o en quioscos</li>
-                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Cobro en segundos con QR o NFC</li>
-                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Reembolso del saldo sobrante desde la app</li>
-                        </ul>
-                        <div class="productos-actions">
-                            <a href="prismacashless.html" class="btn-primary">
-                                Solicitar información
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
             </div>
         </div>
     </section>
@@ -1943,12 +2008,9 @@
                             <label for="cf-servicio">Servicio de interés</label>
                             <select id="cf-servicio" name="servicio">
                                 <option value="">Selecciona un servicio...</option>
-                                <option value="Desarrollo Web Empresarial">Desarrollo Web Empresarial</option>
-                                <option value="Desarrollo de Aplicaciones">Desarrollo de Aplicaciones</option>
-                                <option value="Automatización de Procesos">Automatización de Procesos</option>
-                                <option value="Integración de Sistemas">Integración de Sistemas</option>
-                                <option value="CoopeSaaS">CoopeSaaS</option>
-                                <option value="PrismaCashless">PrismaCashless</option>
+                                <option value="Sitios web">Sitios web</option>
+                                <option value="CoopeSaaS">Sistemas · CoopeSaaS</option>
+                                <option value="PrismaCashless">Aplicaciones · PrismaCashless</option>
                                 <option value="Otro">Otro</option>
                             </select>
                         </div>
