@@ -1,0 +1,1 @@
+var e=`mock`;export{e as t};

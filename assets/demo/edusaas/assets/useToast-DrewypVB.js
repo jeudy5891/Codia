@@ -1,0 +1,1 @@
+import{Y as e}from"./index-Bm0eqWyl.js";var t=e([]),n=1;function r(e,r=`success`,a=3500){let o=n++;return t.value.push({id:o,message:e,type:r}),setTimeout(()=>i(o),a),o}function i(e){t.value=t.value.filter(t=>t.id!==e)}function a(){return{toasts:t,showToast:r,removeToast:i}}export{a as t};
